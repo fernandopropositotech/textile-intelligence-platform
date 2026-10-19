@@ -125,12 +125,12 @@ Database schema evolution is managed with Alembic.
 ### Next Steps
 
 * [ ] Expand industrial datasets
-* [ ] Data Lake
+* [x] Local Data Lake (Bronze, Silver, Gold)
 * [ ] Apache Spark / PySpark
 * [ ] Databricks
 * [ ] Delta Lake
 * [ ] Lakehouse architecture
-* [ ] Analytics / SQL
+* [x] Production Analytics / SQL / Pandas
 * [ ] Machine Learning
 * [ ] MLflow / MLOps
 * [ ] Generative AI / RAG
@@ -209,6 +209,114 @@ Os indicadores foram validados por meio de agregações independentes em **Panda
 ### Próxima evolução
 
 Expansão do modelo de dados para integrar **máquinas, produção, ordens de produção, estoque, manutenção e qualidade**, preparando o TIP para processamento distribuído com PySpark, Databricks e Delta Lake.
+
+
+## 🏭 Industrial Production Data Pipeline
+
+The Textile Intelligence Platform now includes a production data pipeline designed to support Production Planning and Control (PPC) in textile manufacturing.
+
+### Industrial Data Model
+
+The PostgreSQL database includes five interconnected entities:
+
+| Entity | Description |
+|---|---|
+| `machines` | Industrial equipment and operational characteristics |
+| `products` | Manufactured textile products |
+| `production_orders` | Manufacturing orders and planned quantities |
+| `production_allocations` | Planned production quantities assigned to machines |
+| `production_records` | Actual daily production recorded by machine |
+
+The relational schema is managed using SQLAlchemy and Alembic migrations.
+
+### Production Analytics Architecture
+
+```text
+PostgreSQL
+    |
+    v
+SQL Extraction
+    |
+    v
+Python + Pandas
+    |
+    v
+ProductionGoldService
+    |
+    v
+Gold Layer
+    |
+    v
+production_order_summary.csv
+```
+
+The pipeline extracts production records from PostgreSQL, aggregates them by production order and exports analytical indicators to the Gold layer.
+
+### Production KPIs
+
+The production Gold dataset provides:
+
+- Planned production quantity
+- Actual production quantity
+- Remaining production quantity
+- Production completion percentage
+
+**Example — Production Order OP-2026-001**
+
+| KPI | Value |
+|---|---:|
+| Planned production | 1,000 units |
+| Actual production | 300 units |
+| Remaining production | 700 units |
+| Completion | 30% |
+
+These indicators support production monitoring and manufacturing decision-making.
+
+### Implementation
+
+Main components:
+
+- `app/services/production_analytics.py` — SQL-based production analytics
+- `app/services/gold/production_gold.py` — Pandas-based Gold transformations
+- `app/services/production_pipeline.py` — Production pipeline orchestration
+- `app/services/lake_storage.py` — Data Lake storage
+
+Gold output:
+
+`data/lake/gold/production_order_summary.csv`
+
+### Automated Testing
+
+The project currently includes automated tests covering production analytics, Gold transformations and pipeline execution.
+
+Latest full test suite result:
+
+**5 passed — pytest**
+
+Run tests:
+
+```bash
+python -m pytest tests/ -v
+```
+
+### Next Development Milestones
+
+- [x] Industrial relational data modeling
+- [x] Production orders and machine allocations
+- [x] Daily production records
+- [x] SQL-based production analytics
+- [x] Pandas Gold transformations
+- [x] PostgreSQL-to-Gold production pipeline
+- [x] Automated production pipeline tests
+- [ ] Planned versus actual production by machine
+- [ ] Production delays and capacity utilization
+- [ ] Inventory and yarn consumption
+- [ ] Maintenance and machine downtime
+- [ ] Apache Spark and PySpark integration
+- [ ] Databricks and Delta Lake architecture
+- [ ] Industrial Machine Learning applications
+
+---
 
 ## 👨‍💻 Author
 
