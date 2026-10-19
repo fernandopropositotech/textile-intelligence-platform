@@ -7,6 +7,10 @@ from sqlalchemy import pool
 from app.core.settings import settings
 from app.database.base import Base
 from app.models.machine import Machine
+from app.models.product import Product
+from app.models.production_order import ProductionOrder
+from app.models.production_allocation import ProductionAllocation
+from app.models.production_record import ProductionRecord
 
 
 # Alembic Config
