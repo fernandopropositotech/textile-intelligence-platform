@@ -1,323 +1,244 @@
-# Textile Intelligence Platform
 
-> Data Engineering, Machine Learning and Generative AI Platform for Textile Manufacturing.
+# Textile Intelligence Platform (TIP)
 
-## 📌 Overview
+**Industrial Data Engineering | Python | SQL | PostgreSQL | Pandas | FastAPI | Docker**
 
-The Textile Intelligence Platform (TIP) is an end-to-end portfolio project that demonstrates modern Data Engineering, Machine Learning, MLOps and Generative AI practices applied to the textile industry.
+A portfolio project focused on building data engineering solutions for textile manufacturing.
 
-The project simulates a real industrial environment, from data ingestion to AI-powered decision support.
+**Status:** Active development — local data platform prototype.
 
----
+## Overview
 
-## 🎯 Goals
+The Textile Intelligence Platform (TIP) explores how operational data from textile manufacturing can be collected, validated, transformed, stored, and analyzed to support production planning and industrial decision-making.
 
-* Build a modern Data Platform
-* Develop scalable ETL pipelines
-* Apply Data Quality concepts
-* Create a Lakehouse architecture
-* Train Machine Learning models
-* Deploy production-ready APIs
-* Implement MLOps best practices
-* Build AI Agents and RAG applications
+The project combines software development and data engineering with practical knowledge of industrial manufacturing processes.
 
----
+Current development focuses on Python-based ETL pipelines, relational data modeling, data quality, PostgreSQL, and analytical datasets.
 
-## 🛠 Planned Tech Stack
+Machine Learning, distributed processing, and Generative AI are future development goals, not current production capabilities.
 
-### Foundation
+## Business Problem
 
-* Python
-* Pandas
-* SQL
-* FastAPI
-* PostgreSQL
-* SQLAlchemy
-* Alembic
-* Docker
-* Docker Compose
-* Git & GitHub
+Textile manufacturers manage information across machines, production orders, production records, and operational processes.
 
-### Data Engineering
+When these datasets are fragmented or inconsistent, it becomes difficult to answer questions such as:
 
-* Apache Spark
-* PySpark
-* Databricks
-* Delta Lake
-* Airflow
+- How many machines are operational?
+- What is the available nominal production capacity?
+- How much of each production order has been completed?
+- What is the difference between planned and actual production?
+- Which operational processes require further investigation?
 
-### Machine Learning
+TIP aims to organize this information into a structured and testable data platform.
 
-* Scikit-Learn
-* XGBoost
-* MLflow
+## Current Architecture
 
-### Generative AI
+The repository contains two related data processing flows.
 
-* OpenAI
-* LangChain
-* LangGraph
-* RAG
-* Vector Database
-
----
-
-## 🚀 Project Status
-
-🟡 In Development
-
-### Current Architecture
-
-The project currently implements an end-to-end data pipeline for textile machine data:
-
-**CSV / Raw Data → Data Ingestion → Data Quality Validation → Data Transformation → Idempotent Load / Upsert → PostgreSQL → FastAPI → REST API / JSON**
-
-The application and PostgreSQL database run as separate Docker containers orchestrated with Docker Compose.
-
-Database schema evolution is managed with Alembic.
-
-### ✅ Completed
-
-* Project foundation
-* FastAPI initial setup
-* CSV data ingestion with Pandas
-* Data Quality validation
-* Data transformation and type normalization
-* SQLAlchemy database layer
-* Machine data model
-* Database migrations with Alembic
-* Idempotent data loading / Upsert
-* PostgreSQL persistence
-* FastAPI database dependency
-* REST endpoint for machine data
-* Dockerized FastAPI application
-* Dockerized PostgreSQL database
-* Multi-container environment with Docker Compose
-  - Estruturação do Data Lake em camadas Bronze, Silver e Gold
-- Implementação da camada Bronze para armazenamento dos dados brutos
-- Implementação da camada Silver com dados tratados e validados
-- Implementação da camada Gold com indicadores agregados por setor
-- Cálculo de métricas de máquinas: quantidade, status e capacidade produtiva nominal
-- Validação dos indicadores Gold utilizando SQL no PostgreSQL
-- Integração automática das camadas Bronze → Silver → Gold ao pipeline de dados
-- Testes automatizados da camada Gold utilizando pytest
-- Validação da execução idempotente do pipeline
-- Padronização do ambiente Python 3.12 e das dependências do projeto
-
----
-
-## 📅 Roadmap
-
-### Foundation & Data Engineering
-
-* [x] Project structure
-* [x] FastAPI foundation
-* [x] CSV data ingestion
-* [x] Data Quality validation
-* [x] Data transformation
-* [x] SQLAlchemy ORM
-* [x] Database migrations with Alembic
-* [x] Idempotent data loading / Upsert
-* [x] PostgreSQL
-* [x] Docker & Docker Compose
-* [x] REST API for machine data
-
-### Next Steps
-
-* [ ] Expand industrial datasets
-* [x] Local Data Lake (Bronze, Silver, Gold)
-* [ ] Apache Spark / PySpark
-* [ ] Databricks
-* [ ] Delta Lake
-* [ ] Lakehouse architecture
-* [x] Production Analytics / SQL / Pandas
-* [ ] Machine Learning
-* [ ] MLflow / MLOps
-* [ ] Generative AI / RAG
-* [ ] Cloud Infrastructure
-* [ ] Terraform
-
----
-
-## Arquitetura do Pipeline de Dados
-
-O **Textile Intelligence Platform (TIP)** utiliza uma arquitetura de Engenharia de Dados baseada no modelo **Medallion (Bronze, Silver e Gold)**, transformando dados operacionais da indústria têxtil em informações confiáveis para análise e tomada de decisão.
-
-### Fluxo de processamento
+### Machine Data Pipeline
 
 ```text
-              DADOS DA INDÚSTRIA TÊXTIL
-                         |
-                         v
-                  BRONZE LAYER
-                 Dados CSV brutos
-                         |
-                         v
-                 PYTHON + PANDAS
-                  Data Ingestion
-                         |
-                         v
-                   DATA QUALITY
-             Validação e consistência
-                         |
-                         v
-                  TRANSFORMATION
-             Normalização e tipagem
-                         |
-                         v
-                   SILVER LAYER
-               Dados limpos e tratados
-                         |
-              +----------+----------+
-              |                     |
-              v                     v
-          POSTGRESQL           GOLD LAYER
-       Persistência SQL      Agregações por setor
-              |                     |
-              v                     v
-          FASTAPI              INDICADORES
-         API REST              Quantidade de máquinas
-                               Status operacional
-                               Capacidade nominal
+CSV / Raw Data
+      |
+      v
+Python + Pandas Ingestion
+      |
+      v
+Data Quality Validation
+      |
+      v
+Data Transformation
+      |
+      +------> Silver / Gold CSV Datasets
+      |
+      v
+PostgreSQL
+      |
+      v
+FastAPI / REST API
 ```
 
-### Tecnologias utilizadas
+The machine data workflow includes ingestion, validation, transformation, database persistence, and analytical aggregation.
 
-| Tecnologia | Responsabilidade |
-|---|---|
-| Python + Pandas | Ingestão, qualidade e transformação |
-| PostgreSQL | Persistência e consultas SQL |
-| SQLAlchemy | Integração Python com banco de dados |
-| Alembic | Versionamento do esquema do banco |
-| FastAPI | Disponibilização de dados via API REST |
-| Docker + Docker Compose | Conteinerização da aplicação e do banco |
-| Pytest | Testes automatizados das regras Gold |
-
-### Indicadores implementados na camada Gold
-
-A primeira tabela analítica, `machine_sector_summary`, apresenta uma linha por setor industrial, contendo:
-
-- Quantidade total de máquinas.
-- Máquinas em operação (`Running`).
-- Máquinas em manutenção (`Maintenance`).
-- Máquinas paradas (`Stopped`).
-- Capacidade horária nominal total.
-- Capacidade horária nominal média.
-
-Os indicadores foram validados por meio de agregações independentes em **Pandas e SQL/PostgreSQL**.
-
-### Próxima evolução
-
-Expansão do modelo de dados para integrar **máquinas, produção, ordens de produção, estoque, manutenção e qualidade**, preparando o TIP para processamento distribuído com PySpark, Databricks e Delta Lake.
-
-
-## 🏭 Industrial Production Data Pipeline
-
-The Textile Intelligence Platform now includes a production data pipeline designed to support Production Planning and Control (PPC) in textile manufacturing.
-
-### Industrial Data Model
-
-The PostgreSQL database includes five interconnected entities:
-
-| Entity | Description |
-|---|---|
-| `machines` | Industrial equipment and operational characteristics |
-| `products` | Manufactured textile products |
-| `production_orders` | Manufacturing orders and planned quantities |
-| `production_allocations` | Planned production quantities assigned to machines |
-| `production_records` | Actual daily production recorded by machine |
-
-The relational schema is managed using SQLAlchemy and Alembic migrations.
-
-### Production Analytics Architecture
+### Production Analytics Pipeline
 
 ```text
 PostgreSQL
-    |
-    v
+     |
+     v
 SQL Extraction
-    |
-    v
+     |
+     v
 Python + Pandas
-    |
-    v
-ProductionGoldService
-    |
-    v
-Gold Layer
-    |
-    v
-production_order_summary.csv
+     |
+     v
+Production Gold Transformation
+     |
+     v
+Gold CSV Dataset
 ```
 
-The pipeline extracts production records from PostgreSQL, aggregates them by production order and exports analytical indicators to the Gold layer.
+The production pipeline extracts relational production data, calculates indicators by production order, and exports an analytical CSV.
 
-### Production KPIs
+These are local processing pipelines. They do not yet constitute a distributed Lakehouse architecture.
 
-The production Gold dataset provides:
+## Technology Stack
 
-- Planned production quantity
-- Actual production quantity
-- Remaining production quantity
-- Production completion percentage
+| Technology | Role |
+|---|---|
+| Python | Data processing and application logic |
+| Pandas | Data transformation and analytical aggregation |
+| SQL / PostgreSQL | Relational storage and queries |
+| SQLAlchemy | Database integration and ORM |
+| Alembic | Database schema migrations |
+| FastAPI | REST API |
+| Docker / Docker Compose | Local application and database environment |
+| Pytest | Automated testing |
+| Git / GitHub | Version control |
 
-**Example — Production Order OP-2026-001**
+## Industrial Data Model
 
-| KPI | Value |
+The project includes relational models for:
+
+- `machines` — Industrial equipment
+- `products` — Manufactured products
+- `production_orders` — Planned manufacturing orders
+- `production_allocations` — Machine allocations
+- `production_records` — Recorded production quantities
+
+The model is designed to support additional industrial domains as the platform evolves.
+
+## Implemented Analytics
+
+### Machine Indicators
+
+The machine Gold dataset includes aggregated indicators by industrial sector:
+
+- Total machines
+- Running machines
+- Machines under maintenance
+- Stopped machines
+- Total nominal hourly capacity
+- Average nominal hourly capacity
+
+### Production Order Indicators
+
+The production Gold transformation calculates:
+
+- Planned quantity
+- Produced quantity
+- Remaining quantity
+- Completion percentage
+
+**Illustrative example using test data:**
+
+| Metric | Value |
 |---|---:|
-| Planned production | 1,000 units |
-| Actual production | 300 units |
-| Remaining production | 700 units |
+| Planned quantity | 1,000 |
+| Produced quantity | 300 |
+| Remaining quantity | 700 |
 | Completion | 30% |
 
-These indicators support production monitoring and manufacturing decision-making.
+The example demonstrates the transformation logic and should not be interpreted as actual factory production data.
 
-### Implementation
+## Key Implementation Files
 
-Main components:
+| File | Responsibility |
+|---|---|
+| `app/services/production_pipeline.py` | SQL extraction and pipeline orchestration |
+| `app/services/production_analytics.py` | SQL-based production analytics |
+| `app/services/gold/production_gold.py` | Production KPI transformations |
+| `app/services/lake_storage.py` | Local CSV output for analytical layers |
+| `app/main.py` | FastAPI application entry point |
+| `tests/test_production_pipeline.py` | Pipeline test using simulated data |
 
-- `app/services/production_analytics.py` — SQL-based production analytics
-- `app/services/gold/production_gold.py` — Pandas-based Gold transformations
-- `app/services/production_pipeline.py` — Production pipeline orchestration
-- `app/services/lake_storage.py` — Data Lake storage
+## Automated Testing
 
-Gold output:
+The repository includes tests for production analytics, transformations, and pipeline behavior.
 
-`data/lake/gold/production_order_summary.csv`
-
-### Automated Testing
-
-The project currently includes automated tests covering production analytics, Gold transformations and pipeline execution.
-
-Latest full test suite result:
-
-**5 passed — pytest**
-
-Run tests:
+Run the test suite from the project root:
 
 ```bash
 python -m pytest tests/ -v
 ```
 
-### Next Development Milestones
+The production pipeline test uses simulated input and redirects file output to a temporary directory.
 
-- [x] Industrial relational data modeling
-- [x] Production orders and machine allocations
-- [x] Daily production records
-- [x] SQL-based production analytics
-- [x] Pandas Gold transformations
-- [x] PostgreSQL-to-Gold production pipeline
-- [x] Automated production pipeline tests
-- [ ] Planned versus actual production by machine
-- [ ] Production delays and capacity utilization
+This validates selected transformation and orchestration behavior without requiring a live PostgreSQL connection.
+
+Other tests may require a prepared database environment. A fully reproducible integration test setup is a future improvement.
+
+**Note:** Test execution results should be confirmed in the target environment. The presence of test files does not independently prove that the complete suite passes.
+
+## Local Development
+
+The repository provides a Dockerfile and Docker Compose configuration for the FastAPI application and PostgreSQL.
+
+The existing Compose configuration exposes:
+
+- FastAPI: `localhost:8001`
+- PostgreSQL: `localhost:5434`
+
+The API root endpoint is available at:
+
+```text
+http://localhost:8001/
+```
+
+A complete setup guide, including database migrations, initial data loading, and verification steps, is being prepared.
+
+The current Docker Compose configuration uses development-only database credentials and is not intended for public deployment without further security configuration.
+
+## Development Status
+
+### Implemented in the Repository
+
+- [x] Python application structure
+- [x] FastAPI foundation
+- [x] SQLAlchemy models and Alembic configuration
+- [x] PostgreSQL and Docker Compose configuration
+- [x] Machine data ingestion and transformation components
+- [x] Local Bronze, Silver, and Gold processing components
+- [x] Machine and production analytical transformations
+- [x] Production SQL extraction and Gold export
+- [x] Automated test cases
+
+### Validation and Improvements
+
+- [ ] Reproducible database integration testing
+- [ ] Complete local setup documentation
+- [ ] Automated CI checks
+- [ ] Additional data quality edge-case tests
+- [ ] Environment-based configuration for database credentials
+- [ ] Persistent analytical storage in the Docker environment
+- [ ] End-to-end execution evidence
+
+### Future Roadmap
+
+- [ ] Expand datasets across multiple months
 - [ ] Inventory and yarn consumption
-- [ ] Maintenance and machine downtime
-- [ ] Apache Spark and PySpark integration
-- [ ] Databricks and Delta Lake architecture
-- [ ] Industrial Machine Learning applications
+- [ ] Maintenance and downtime
+- [ ] Quality and defect tracking
+- [ ] Dimensional data modeling
+- [ ] Incremental data pipelines
+- [ ] Advanced industrial SQL analytics
+- [ ] PySpark and Databricks
+- [ ] Delta Lake and Lakehouse architecture
+- [ ] Machine Learning for industrial applications
+- [ ] MLflow and MLOps
+- [ ] Generative AI and RAG
+- [ ] Cloud infrastructure and Terraform
 
----
+## Project Direction
 
-## 👨‍💻 Author
+The next major milestone is a more complete industrial data platform with multiple connected business domains, historical datasets, dimensional modeling, incremental processing, automated tests, and demonstrable analytical results.
 
-Fernando Caruzo Bento
+Future distributed processing and AI components will build on this data engineering foundation.
+
+## Author
+
+**Fernando Caruzo Bento**
+
+Textile manufacturing professional with over 20 years of industrial experience, currently transitioning into Data Engineering and software development.
+
+[GitHub Profile](https://github.com/fernandoPropositoTech)
