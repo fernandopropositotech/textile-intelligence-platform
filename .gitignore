@@ -108,3 +108,12 @@ dist/
 *.egg-info/
 # Local SQLite databases
 *.db
+# Database backups
+*.dump
+*.backup
+*.sql.gz
+
+# Temporary files
+*.save
+*.bak
+*.tmp

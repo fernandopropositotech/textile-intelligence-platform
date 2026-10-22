@@ -1,9 +1,53 @@
-.venv
-.git
-.github
-__pycache__
-*.pyc
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Git and GitHub
+.git/
+.github/
+
+# Python caches
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+
+# Local environment and secrets
 .env
-textile.db
-.ipynb_checkpoints
-.pytest_cache
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Database backups
+*.dump
+*.backup
+*.sql.gz
+
+# Temporary and editor files
+*.save
+*.bak
+*.tmp
+.vscode/
+.idea/
+
+# Notebook checkpoints
+**/.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database backups
+*.dump
+*.backup
+*.sql.gz
+
+# Temporary files
+*.save
+*.bak
+*.tmp
