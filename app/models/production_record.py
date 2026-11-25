@@ -21,9 +21,10 @@ class ProductionRecord(Base):
             name="ck_production_records_quantity_nonnegative",
         ),
         UniqueConstraint(
+            "production_order_id",
             "machine_id",
             "production_date",
-            name="uq_production_records_machine_date",
+            name="uq_production_records_order_machine_date",
         ),
     )
 
