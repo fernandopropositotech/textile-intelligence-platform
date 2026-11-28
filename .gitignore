@@ -126,3 +126,7 @@ data/lake/bronze/*_synthetic.csv
 data/lake/silver/*_synthetic.csv
 data/lake/gold/machines_sector_summary.csv
 data/lake/gold/production_order_summary.csv
+
+
+# Generated Industrial Gold Data
+data/lake/gold/production_order_summary_synthetic.csv
